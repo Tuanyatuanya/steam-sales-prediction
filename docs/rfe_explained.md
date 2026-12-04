@@ -31,7 +31,7 @@ Two distinct picks come out of the run:
 - **`chosen_by_min` = 71 features** — lowest mean CV RMSE
 - **`chosen_by_1se` = 60 features** — smallest subset within 1 std-err of the best (the "1-SE rule")
 
-CV results are saved to [`outputs/rfe/rfecv_selected_cv_table.csv`](../outputs/rfe/rfecv_selected_cv_table.csv); ranking is in [`outputs/rfe/rfecv_selected_ranking.csv`](../outputs/rfe/rfecv_selected_ranking.csv); CV-RMSE-vs-#-features plot is at [`outputs/rfe/rfecv_selected_curve.png`](../outputs/rfe/rfecv_selected_curve.png).
+CV results are saved to `outputs/rfe/rfecv_selected_cv_table.csv`; ranking is in `outputs/rfe/rfecv_selected_ranking.csv`; CV-RMSE-vs-#-features plot is at `outputs/rfe/rfecv_selected_curve.png`.
 
 ---
 
@@ -112,7 +112,7 @@ The **gap between 71 and 70** is `1.55365 - 1.55219 = 0.00146`. That's the entir
 
 ## 4. Visualising What Happened
 
-If you plot the curve from 5 to 79 features (see [`outputs/rfe/rfecv_selected_curve.png`](../outputs/rfe/rfecv_selected_curve.png)), three regions are visible:
+If you plot the curve from 5 to 79 features (see `outputs/rfe/rfecv_selected_curve.png`), three regions are visible:
 
 | Region | n_features | Mean RMSE behaviour | Interpretation |
 |---|---|---|---|
@@ -149,8 +149,8 @@ python run_rfe.py --step 5
 python run_rfe.py --cv 5
 ```
 
-Outputs land at:
+Outputs land at (generated locally by `python run_rfe.py`; `outputs/` is not committed because the source data is too large to include):
 
-- [`outputs/rfe/rfecv_selected_ranking.csv`](../outputs/rfe/rfecv_selected_ranking.csv) — feature-by-feature ranking + final-model importances
-- [`outputs/rfe/rfecv_selected_cv_table.csv`](../outputs/rfe/rfecv_selected_cv_table.csv) — per-subset-size CV scores; this is what the analysis above is built from
-- [`outputs/rfe/rfecv_selected_curve.png`](../outputs/rfe/rfecv_selected_curve.png) — CV-RMSE-vs-#-features plot
+- `outputs/rfe/rfecv_selected_ranking.csv` — feature-by-feature ranking + final-model importances
+- `outputs/rfe/rfecv_selected_cv_table.csv` — per-subset-size CV scores; this is what the analysis above is built from
+- `outputs/rfe/rfecv_selected_curve.png` — CV-RMSE-vs-#-features plot
